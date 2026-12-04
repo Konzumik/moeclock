@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">Часы цифрами Moe-Counter. Тап по виджету переключает две ваши темы.</string>
+    <string name="widget_download">Нажмите, чтобы скачать цифры</string>
+
+    <string name="subtitle">Цифры Moe-Counter на главном экране</string>
+    <string name="hero_tap_hint">Тап переключает, как на виджете</string>
+    <string name="downloading">Скачиваю цифры…</string>
+    <string name="download_failed">Не получилось скачать цифры. Проверьте интернет и что у Moe Clock есть доступ к сети.</string>
+    <string name="app_settings">Настройки</string>
+    <string name="retry">Ещё раз</string>
+
+    <string name="section_digits">Цифры</string>
+    <string name="slot_main">Основные</string>
+    <string name="slot_alt">По тапу</string>
+    <string name="slot_showing">Сейчас</string>
+    <string name="change">Сменить</string>
+    <string name="adult_badge">18+</string>
+
+    <string name="picker_title_main">Основные цифры</string>
+    <string name="picker_title_alt">Цифры по тапу</string>
+    <plurals name="picker_hint">
+        <item quantity="one">%d тема Moe-Counter. Каждая скачивается один раз, когда вы её впервые видите.</item>
+        <item quantity="few">%d темы Moe-Counter. Каждая скачивается один раз, когда вы её впервые видите.</item>
+        <item quantity="many">%d тем Moe-Counter. Каждая скачивается один раз, когда вы её впервые видите.</item>
+        <item quantity="other">%d темы Moe-Counter. Каждая скачивается один раз, когда вы её впервые видите.</item>
+    </plurals>
+    <string name="picker_offline">Нет сети</string>
+
+    <string name="section_widget">Виджет</string>
+    <string name="tap_action">Тап по виджету</string>
+    <string name="tap_switch">Сменить</string>
+    <string name="tap_alarms">Будильники</string>
+    <string name="tap_nothing">Ничего</string>
+    <string name="show_date">Дата над часами</string>
+    <string name="background">Фон</string>
+    <string name="background_none">Обои</string>
+    <string name="background_card">Карточка</string>
+    <string name="add_widget">Добавить на главный экран</string>
+    <string name="widgets_placed">На главном экране: %d</string>
+    <string name="widget_none_placed">На главном экране пока нет</string>
+
+    <string name="section_lockscreen">Экран блокировки и AOD</string>
+    <string name="lockscreen_module_missing">Часы на экране блокировки тоже могут быть такими: для этого есть модуль Magisk под Evolution X. Он собирается у вас на компьютере из выбранных тем (раздавать сами картинки мы не можем).</string>
+    <string name="lockscreen_how">Как собрать</string>
+    <string name="lockscreen_off">Выкл</string>
+    <string name="lockscreen_apply">Применить</string>
+    <string name="lockscreen_note">Нужен root. Ставит стандартный циферблат и перезапускает SystemUI: экран один раз моргнёт.</string>
+    <string name="lockscreen_confirm_title">Перезапустить SystemUI?</string>
+    <string name="lockscreen_confirm_text">Шрифт часов блокировки читается при старте SystemUI. Статус-бар и шторка перезапустятся, Magisk может спросить root.</string>
+    <string name="lockscreen_done">Часы на блокировке обновлены</string>
+    <string name="lockscreen_failed">Не вышло: %s</string>
+    <string name="restart">Перезапустить</string>
+    <string name="cancel">Отмена</string>
+
+    <string name="section_about">О приложении</string>
+    <string name="about_text">Цифры — темы Moe-Counter от journey-ad. Они принадлежат своим авторам и в приложение не входят: каждая тема скачивается из репозитория Moe-Counter на GitHub, когда вы впервые её выбираете.</string>
+    <string name="about_moe_counter">Moe-Counter</string>
+    <string name="about_source">Исходники</string>
+    <string name="version">Версия %s</string>
+</resources>

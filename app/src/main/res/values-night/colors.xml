@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="widget_card">@android:color/system_neutral1_900</color>
+    <color name="widget_on_card">@android:color/system_neutral1_50</color>
+    <color name="widget_on_card_variant">@android:color/system_neutral2_200</color>
+    <color name="window_bg">#FF191113</color>
+</resources>

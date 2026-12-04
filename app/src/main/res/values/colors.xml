@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_bg">#FFF9D2E2</color>
+    <!-- Widget "card" background and text: the system's dynamic neutrals, so the card follows the wallpaper colours. -->
+    <color name="widget_card">@android:color/system_neutral1_50</color>
+    <color name="widget_on_card">@android:color/system_neutral1_900</color>
+    <color name="widget_on_card_variant">@android:color/system_neutral2_700</color>
+    <color name="window_bg">#FFFFF7F9</color>
+</resources>

@@ -1,0 +1,27 @@
+.gradle/
+build/
+.kotlin/
+.idea/
+*.iml
+local.properties
+captures/
+*.apk
+*.apk.idsig
+dist/
+
+# Signing key: never commit it. CI gets it from repository secrets.
+signing/
+keystore.properties
+*.jks
+*.keystore
+
+# Moe-Counter images are not ours: they are downloaded at build/run time, never committed.
+tools/.venv/
+tools/themes/
+magisk/module/system/
+*.ttf
+
+# Local notes for Claude Code (personal) and the settings backup from the author's phone
+CLAUDE.md
+backup/
+__pycache__/

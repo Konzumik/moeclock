@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Moe Clock</string>
+    <string name="widget_name" translatable="false">Moe Clock</string>
+    <string name="preview_time" translatable="false">12:34</string>
+    <string name="widget_description">A clock with Moe-Counter digits. Tap it to switch between your two themes.</string>
+    <string name="widget_download">Tap to download the digits</string>
+
+    <string name="subtitle">Moe-Counter digits on your home screen</string>
+    <string name="hero_tap_hint">Tap to switch, like the widget</string>
+    <string name="downloading">Downloading the digits…</string>
+    <string name="download_failed">Couldn\'t download the digits. Check the connection and that Moe Clock is allowed to use the network.</string>
+    <string name="app_settings">App settings</string>
+    <string name="retry">Retry</string>
+
+    <string name="section_digits">Digits</string>
+    <string name="slot_main">Main</string>
+    <string name="slot_alt">On tap</string>
+    <string name="slot_showing">Showing</string>
+    <string name="change">Change</string>
+    <string name="adult_badge">18+</string>
+
+    <string name="picker_title_main">Main digits</string>
+    <string name="picker_title_alt">Digits on tap</string>
+    <plurals name="picker_hint">
+        <item quantity="one">%d theme from Moe-Counter. Each downloads once, the first time you see it.</item>
+        <item quantity="other">%d themes from Moe-Counter. Each downloads once, the first time you see it.</item>
+    </plurals>
+    <string name="picker_offline">No connection</string>
+
+    <string name="section_widget">Widget</string>
+    <string name="tap_action">Tap on the widget</string>
+    <string name="tap_switch">Switch</string>
+    <string name="tap_alarms">Alarms</string>
+    <string name="tap_nothing">Nothing</string>
+    <string name="show_date">Date above the time</string>
+    <string name="background">Background</string>
+    <string name="background_none">Wallpaper</string>
+    <string name="background_card">Card</string>
+    <string name="add_widget">Add to home screen</string>
+    <string name="widgets_placed">On the home screen: %d</string>
+    <string name="widget_none_placed">Not on the home screen yet</string>
+
+    <string name="section_lockscreen">Lock screen and AOD</string>
+    <string name="lockscreen_module_missing">The lock screen clock can use these digits too, with a Magisk module for Evolution X. It is built on your computer from the themes you choose (the pictures aren\'t ours to share).</string>
+    <string name="lockscreen_how">How to build it</string>
+    <string name="lockscreen_off">Off</string>
+    <string name="lockscreen_apply">Apply</string>
+    <string name="lockscreen_note">Needs root. Switches the lock screen to the default clock face and restarts SystemUI: the screen blinks once.</string>
+    <string name="lockscreen_confirm_title">Restart SystemUI?</string>
+    <string name="lockscreen_confirm_text">The lock screen font is read when SystemUI starts. The status bar and the shade will restart; Magisk may ask for root.</string>
+    <string name="lockscreen_done">Lock screen clock updated</string>
+    <string name="lockscreen_failed">Didn\'t work: %s</string>
+    <string name="restart">Restart</string>
+    <string name="cancel">Cancel</string>
+
+    <string name="section_about">About</string>
+    <string name="about_text">The digits are themes of Moe-Counter by journey-ad. They belong to their authors and don\'t ship with the app: each theme is downloaded from the Moe-Counter repository on GitHub the first time you use it.</string>
+    <string name="about_moe_counter">Moe-Counter</string>
+    <string name="about_source">Source code</string>
+    <string name="version">Version %s</string>
+</resources>
