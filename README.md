@@ -11,12 +11,13 @@ Built with [Claude Code](https://claude.com/claude-code) — Anthropic's AI codi
 
 # Moe Clock
 
-A home screen clock widget for Android in [Moe-Counter](https://github.com/journey-ad/Moe-Counter) digits:
-characters holding up the numbers, nixie tubes, Minecraft items and more. Pixel art stays sharp.
+A home screen clock widget for Android in [Moe-Counter](https://github.com/journey-ad/Moe-Counter) digits: anime
+girls holding up the numbers. Pixel art stays sharp.
 
 ## Features
 
-- **58 digit themes** from Moe-Counter in a live gallery. Animated themes move on the widget too.
+- **28 digit themes** from Moe-Counter in a live gallery, all with anime girls. Animated themes move on the widget
+  too.
 - **Two themes at once**: a main one and one for a tap. A tap on the widget switches between them, or opens your
   alarms, or does nothing.
 - **Material 3 Expressive app** in your wallpaper's colours: a big live preview of the clock, the gallery, the
@@ -34,8 +35,9 @@ the pictures belong to their authors. So none of them ship with the app or live 
 a theme from the Moe-Counter repository on GitHub the first time you see it (ten small files, kept afterwards), and
 that is the only thing it uses the internet for.
 
-The gallery leaves out two themes, `gelbooru-h` and `moebooru-h`. Themes named after adult sites (`booru-lewd`,
-`rule34`, `booru-qualityhentais`) carry an **18+** badge.
+The gallery keeps only the themes with anime girls, 28 of Moe-Counter's 60: no plain numbers, objects, animals or boys.
+`gelbooru-h` and `moebooru-h` are left out too. Themes named after adult sites (`booru-lewd`, `rule34`,
+`booru-qualityhentais`) carry an **18+** badge.
 
 ## Installation
 

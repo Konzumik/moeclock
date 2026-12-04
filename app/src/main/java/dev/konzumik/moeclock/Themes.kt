@@ -19,24 +19,18 @@ object Themes {
     private const val RAW = "https://raw.githubusercontent.com/journey-ad/Moe-Counter/master/assets/theme"
 
     /**
-     * Theme → file extension, from the Moe-Counter repository tree (December 2026). Left out: gelbooru-h and
-     * moebooru-h, the same characters undressed.
+     * Theme → file extension, from the Moe-Counter repository tree (December 2026). Only the themes with anime girls
+     * holding the digits (28 of 60; numbers, objects, animals and the boys' themes are left out). Also left out:
+     * gelbooru-h and moebooru-h, the same chibi characters undressed.
      */
     private val EXT: Map<String, String> = linkedMapOf(
         "original-new" to "gif", "booru-lewd" to "gif", "original-old" to "gif", "rule34" to "gif",
         "gelbooru" to "gif", "moebooru" to "gif", "green" to "gif", "asoul" to "gif", "cat-girls-yay" to "gif",
-        "yuki-catboy" to "png", "miku" to "png", "yousa-ling" to "gif", "love-and-deepspace" to "png",
-        "kasuterura-1" to "gif", "kasuterura-2" to "gif", "kasuterura-3" to "gif", "kasuterura-4" to "gif",
-        "kyun" to "gif", "shimmie2" to "gif", "ai-1" to "png", "eva" to "png", "bully" to "png",
-        "shimeji" to "png", "booru-ffsr" to "gif", "booru-helltaker" to "gif", "booru-huggboo" to "gif",
-        "booru-jaypee" to "gif", "booru-koe" to "gif", "booru-lisu" to "gif", "booru-mjg" to "gif",
-        "booru-mof" to "gif", "booru-nandroid" to "gif", "booru-qualityhentais" to "gif",
-        "booru-r6gdrawfriends" to "gif", "booru-rfck" to "gif", "booru-smtg" to "gif", "booru-snyde" to "gif",
-        "booru-the-collection" to "gif", "booru-touhoulat" to "gif", "booru-townofgravityfalls" to "gif",
-        "booru-twifanartsfw" to "gif", "booru-ve" to "gif", "booru-vivi" to "gif", "booru-vp" to "gif",
-        "booru-yuyuyui" to "gif", "capoo-1" to "png", "capoo-2" to "png", "food" to "gif", "minecraft" to "gif",
-        "e621" to "gif", "3d-num" to "gif", "morden-num" to "gif", "normal-1" to "gif", "normal-2" to "gif",
-        "nixietube-1" to "gif", "nixietube-2" to "gif", "sketch-1" to "png", "sketch-2" to "png",
+        "miku" to "png", "yousa-ling" to "gif", "kasuterura-1" to "gif", "kasuterura-2" to "gif",
+        "kasuterura-3" to "gif", "kasuterura-4" to "gif", "kyun" to "gif", "shimmie2" to "gif", "shimeji" to "png",
+        "booru-helltaker" to "gif", "booru-jaypee" to "gif", "booru-koe" to "gif", "booru-lisu" to "gif",
+        "booru-nandroid" to "gif", "booru-qualityhentais" to "gif", "booru-smtg" to "gif",
+        "booru-touhoulat" to "gif", "booru-vivi" to "gif", "booru-yuyuyui" to "gif",
     )
 
     /** Named after adult sites; the pictures are suggestive at most, but the badge says what the name implies. */
@@ -54,6 +48,15 @@ object Themes {
     fun isReady(context: Context, name: String) = File(dir(context, name), ".complete").exists()
 
     private val locks = ConcurrentHashMap<String, Any>()
+
+    /** Deletes downloaded themes that are no longer in the list (and leftovers of broken downloads). */
+    fun prune(context: Context) {
+        File(context.filesDir, "themes").listFiles()?.forEach { f ->
+            if (f.name !in EXT) synchronized(locks.getOrPut(f.name.removePrefix(".").removeSuffix(".part")) { Any() }) {
+                f.deleteRecursively()
+            }
+        }
+    }
 
     /**
      * Blocking: downloads the ten digits into a temporary folder and moves it into place, so a half-finished

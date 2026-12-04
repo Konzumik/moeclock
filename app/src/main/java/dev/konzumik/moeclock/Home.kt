@@ -63,6 +63,7 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -140,6 +141,8 @@ fun Home() {
             MoeWidget.updatePickerPreview(context)
         }
     }
+
+    LaunchedEffect(Unit) { withContext(Dispatchers.IO) { Themes.prune(context) } }
 
     var picking by remember { mutableStateOf<Slot?>(null) }
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
