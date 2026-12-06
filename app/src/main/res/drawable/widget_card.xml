@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Widget "card" background: system corner radius (OEM specific) and dynamic colour. -->
+<!-- Widget "card" background before Android 12: a fixed corner radius (the system one is in drawable-v31). -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
     <solid android:color="@color/widget_card" />
-    <corners android:radius="@android:dimen/system_app_widget_background_radius" />
+    <corners android:radius="16dp" />
 </shape>

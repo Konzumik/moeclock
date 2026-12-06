@@ -43,6 +43,7 @@
 
     <string name="section_lockscreen">Lock screen and AOD</string>
     <string name="lockscreen_module_missing">The lock screen clock can use these digits too, with a Magisk module for Evolution X. It is built on your computer from the themes you choose (the pictures aren\'t ours to share).</string>
+    <string name="lockscreen_unsupported">Lock screen and AOD digits need Android 12 or newer with root (a Magisk module for Evolution X). On this phone, Moe Clock is a home screen widget.</string>
     <string name="lockscreen_how">How to build it</string>
     <string name="lockscreen_off">Off</string>
     <string name="lockscreen_apply">Apply</string>

@@ -24,7 +24,7 @@ girls holding up the numbers. Pixel art stays sharp.
   widget options.
 - **The widget**: the date above the time, over the wallpaper or on a card in the system's dynamic colours, any size
   from 2×1, the phone's 12/24-hour setting. It redraws at the start of every minute without waking the phone.
-- **Lock screen and AOD** (optional, needs root): a Magisk module adds the digits to the Evolution X clock font
+- **Lock screen and AOD** (optional, Android 12+, needs root): a Magisk module adds the digits to the Evolution X clock font
   picker, and the app switches them in one tap.
 - **English and Russian**, following the system language.
 
@@ -43,6 +43,7 @@ The gallery keeps only the themes with anime girls, 28 of Moe-Counter's 60: no p
 
 1. Download `MoeClock-<version>.apk` from **[Releases](https://github.com/Konzumik/moeclock/releases/latest)** and
    install it. Android 12 or newer.
+   For Android 8–11 there is a widget-only build, `MoeClock-<version>-android8.apk` (see below).
 2. Open the app once: it downloads the default digits.
 3. Tap **Add to home screen**, or long-press the home screen → *Widgets* → *Moe Clock*.
 
@@ -50,11 +51,16 @@ The gallery keeps only the themes with anime girls, 28 of Moe-Counter's 60: no p
 > Some ROMs (LineageOS and its forks, Evolution X) can deny network access per app. If the digits don't download,
 > allow it under *App info → Mobile data & Wi‑Fi → Network access*.
 
+**Android 8–11.** The `-android8` build is the same widget and app without the lock screen part (the Magisk module is
+for Evolution X, Android 12+). These versions have no dynamic colours, so the app and the widget card use a fixed
+pink scheme, and the widget picker shows the app icon instead of your digits. Not tested on a real Android 8–11 phone
+yet.
+
 Or build it yourself (JDK 17+, Android SDK with platform 37.2: Compose 1.13 compiles against it, the app targets 36):
 
 ```bash
 ./gradlew dist
-# → dist/MoeClock-<version>.apk
+# → dist/MoeClock-<version>.apk (Android 12+) and dist/MoeClock-<version>-android8.apk (Android 8–11)
 ```
 
 Release signing comes from `keystore.properties` (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`) or

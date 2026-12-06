@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Only the window before Compose draws: no white flash in dark mode. -->
-    <style name="Theme.Moe" parent="@android:style/Theme.DeviceDefault.DayNight">
+    <style name="Theme.Moe" parent="Base.Moe">
         <item name="android:windowActionBar">false</item>
         <item name="android:windowNoTitle">true</item>
         <item name="android:windowBackground">@color/window_bg</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>
+    <!-- Android 8 has no system dark theme; DayNight from Android 10 is in values-v29. -->
+    <style name="Base.Moe" parent="@android:style/Theme.DeviceDefault.Light.NoActionBar" />
 </resources>

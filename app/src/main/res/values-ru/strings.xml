@@ -42,6 +42,7 @@
 
     <string name="section_lockscreen">Экран блокировки и AOD</string>
     <string name="lockscreen_module_missing">Часы на экране блокировки тоже могут быть такими: для этого есть модуль Magisk под Evolution X. Он собирается у вас на компьютере из выбранных тем (раздавать сами картинки мы не можем).</string>
+    <string name="lockscreen_unsupported">Цифры на экране блокировки и AOD — для Android 12 и новее с root (модуль Magisk под Evolution X). На этом телефоне Moe Clock — виджет для главного экрана.</string>
     <string name="lockscreen_how">Как собрать</string>
     <string name="lockscreen_off">Выкл</string>
     <string name="lockscreen_apply">Применить</string>

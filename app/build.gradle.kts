@@ -22,10 +22,24 @@ android {
 
     defaultConfig {
         applicationId = "dev.konzumik.moeclock"
-        minSdk = 31
         targetSdk = 36
-        versionCode = 3
-        versionName = "0.2.1"
+        versionCode = 4
+        versionName = "0.2.2"
+    }
+
+    // Same code, two minimum Android versions: the code checks the system version at runtime. "legacy" is the
+    // widget for Android 8–11 (no lock screen: the Magisk module is for Evolution X, Android 12+).
+    flavorDimensions += "android"
+    productFlavors {
+        create("modern") {
+            dimension = "android"
+            minSdk = 31
+        }
+        create("legacy") {
+            dimension = "android"
+            minSdk = 26
+            versionNameSuffix = "-android8"
+        }
     }
 
     signingConfigs {
@@ -56,6 +70,11 @@ android {
     buildFeatures {
         compose = true
     }
+
+    // The flavors share code with runtime version checks, which always pass (or fail) under modern's minSdk 31.
+    lint {
+        disable += "ObsoleteSdkInt"
+    }
 }
 
 dependencies {
@@ -69,11 +88,14 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
 }
 
-/** ./gradlew dist → dist/MoeClock-<version>.apk */
+/** ./gradlew dist → dist/MoeClock-<version>.apk (Android 12+) and dist/MoeClock-<version>-android8.apk (8–11) */
 tasks.register<Copy>("dist") {
-    dependsOn("assembleRelease")
+    dependsOn("assembleModernRelease", "assembleLegacyRelease")
     val version = android.defaultConfig.versionName
-    from(layout.buildDirectory.dir("outputs/apk/release")) { include("*.apk") }
+    from(layout.buildDirectory.dir("outputs/apk")) { include("modern/release/*.apk", "legacy/release/*.apk") }
     into(rootProject.layout.projectDirectory.dir("dist"))
-    rename { "MoeClock-$version.apk" }
+    eachFile { path = name }
+    includeEmptyDirs = false
+    rename("app-modern-release.apk", "MoeClock-$version.apk")
+    rename("app-legacy-release.apk", "MoeClock-$version-android8.apk")
 }

@@ -3,6 +3,7 @@ package dev.konzumik.moeclock
 import android.appwidget.AppWidgetManager
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.content.ComponentName
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.LinearEasing
@@ -185,7 +186,9 @@ fun Home() {
             WidgetCard(settings, placed, ::update)
 
             SectionTitle(R.string.section_lockscreen)
-            LockscreenCard(settings, snackbar, ::update)
+            // the Magisk module is for Evolution X, Android 12+; older phones get the widget only
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) LockscreenCard(settings, snackbar, ::update)
+            else LockscreenUnsupported()
 
             SectionTitle(R.string.section_about)
             AboutCard()
@@ -525,6 +528,21 @@ private fun LockscreenCard(settings: Settings, snackbar: SnackbarHostState, upda
                     }) { Text(stringResource(R.string.restart)) }
                 },
                 dismissButton = { TextButton(onClick = { confirm = false }) { Text(stringResource(R.string.cancel)) } },
+            )
+        }
+    }
+}
+
+@Composable
+private fun LockscreenUnsupported() {
+    SectionCard {
+        Row {
+            Icon(painterResource(R.drawable.ic_lock), null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            Spacer(Modifier.width(12.dp))
+            Text(
+                stringResource(R.string.lockscreen_unsupported),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
     }

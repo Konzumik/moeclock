@@ -81,7 +81,8 @@ class MoeWidget : AppWidgetProvider() {
                 set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0); add(Calendar.MINUTE, 1)
             }.timeInMillis
             val alarms = context.getSystemService(AlarmManager::class.java)
-            if (alarms.canScheduleExactAlarms()) alarms.setExact(AlarmManager.RTC, next, tick(context))
+            // before Android 12 exact alarms need no permission
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || alarms.canScheduleExactAlarms()) alarms.setExact(AlarmManager.RTC, next, tick(context))
             else alarms.setWindow(AlarmManager.RTC, next, 5_000, tick(context))
         }
 

@@ -6,6 +6,7 @@ import android.app.job.JobScheduler
 import android.app.job.JobService
 import android.content.ComponentName
 import android.content.Context
+import android.os.Build
 import kotlin.concurrent.thread
 
 /**
@@ -35,12 +36,12 @@ class DownloadJob : JobService() {
             if (scheduler.getPendingJob(ID) != null) return
             // never take the widget down with it: without the job the app still downloads on its next start
             runCatching {
-                scheduler.schedule(
-                    JobInfo.Builder(ID, ComponentName(context, DownloadJob::class.java))
-                        .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
-                        .setExpedited(true) // the widget is waiting; a normal job may be deferred for hours
-                        .build(),
-                )
+                val job = JobInfo.Builder(ID, ComponentName(context, DownloadJob::class.java))
+                    .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
+                // the widget is waiting; a normal job may be deferred for hours (before Android 12, there are no
+                // expedited jobs and a normal one with a network runs soon enough)
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) job.setExpedited(true)
+                scheduler.schedule(job.build())
             }
         }
     }
